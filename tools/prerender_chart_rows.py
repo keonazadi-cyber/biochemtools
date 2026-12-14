@@ -33,7 +33,10 @@ def has_curve():
     byname = {"Alanine": "alanine", "Arginine": "arginine", "Aspartate": "aspartic acid",
               "Cysteine": "cysteine", "Glutamate": "glutamic acid", "Glycine": "glycine",
               "Histidine": "histidine", "Isoleucine": "isoleucine", "Lysine": "lysine",
-              "Methionine": "methionine", "Tyrosine": "tyrosine", "Valine": "valine"}
+              "Methionine": "methionine", "Tyrosine": "tyrosine", "Valine": "valine",
+              "Phenylalanine": "phenylalanine", "Leucine": "leucine", "Proline": "proline",
+              "Serine": "serine", "Threonine": "threonine", "Tryptophan": "tryptophan",
+              "Asparagine": "asparagine", "Glutamine": "glutamine"}
     return out, byname
 
 

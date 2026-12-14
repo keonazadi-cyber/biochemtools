@@ -70,6 +70,17 @@
   h2{font-size:1.35rem;margin:2.5rem 0 .5rem}
   .seo{color:var(--muted)}
   footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.85rem}
+  .note{max-width:680px;margin:.25rem auto 0;padding:0 1rem;text-align:center;color:var(--muted);font-size:.95rem}
+  .note a{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .nextup{grid-column:1/3;margin-top:.5rem;border-top:1px solid var(--line);padding-top:1.1rem;text-align:left}
+  .nextup h3{margin:0 0 .7rem;font-size:.78rem;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+  .nextup a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem .95rem;margin-bottom:.5rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--txt);text-decoration:none;min-height:48px}
+  .nextup a:hover{border-color:var(--accent2)}
+  .nextup a b{font-weight:600}.nextup a span{color:var(--muted);font-size:.86rem}
+  .nextup a.first{border-color:var(--accent)}.nextup a.first b{color:var(--accent)}
+  .sharescore{width:100%;margin-top:.25rem;background:transparent;border:1px solid var(--line);color:var(--txt);padding:.8rem;border-radius:12px;font:inherit;font-size:.95rem;cursor:pointer;min-height:48px}
+  .sharescore:hover{border-color:var(--accent2)}
+  @media(max-width:640px){#bct-share-btn{display:none!important}}
 
  .topnav{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.5rem;background:rgba(15,17,21,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #2c2620}
  .topnav-inner{max-width:1160px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between}
@@ -255,12 +266,35 @@ document.getElementById("next").onclick=()=>{
     const streakBit = st>1 ? ` &middot; ${st}-day streak` : "";
     bestLine=`<p style="color:var(--muted);font-size:.85rem">Best score: ${best}/${total}${score>best?", new best!":""}${streakBit}</p>`;
   }
-  document.getElementById("opts").innerHTML=`<div style="grid-column:1/3;text-align:center;padding:1rem"><div style="font-size:2.5rem;font-weight:600;color:var(--accent)">${score}/${total}</div><p style="color:var(--muted)">${score===total?"Perfect, you've got these down.":score>=7?"Solid. Run it again to lock in the misses.":"Keep going, repetition is the whole game."}</p>${bestLine}</div>`;
+  document.getElementById("opts").innerHTML=`<div style="grid-column:1/3;text-align:center;padding:1rem"><div style="font-size:2.5rem;font-weight:600;color:var(--accent)">${score}/${total}</div><p style="color:var(--muted)">${score===total?"Perfect, you've got these down.":score>=7?"Solid. Run it again to lock in the misses.":"Keep going, repetition is the whole game."}</p>${bestLine}</div>${nextUp(score)}`;
+  const fb=document.getElementById("feedback");fb.textContent="";fb.className="feedback";
+  const sb=document.getElementById("sharescore");if(sb)sb.onclick=()=>shareScore(score);
   document.getElementById("prompt").textContent="";document.getElementById("ask").textContent="Quiz complete";
   document.getElementById("fill").style.width="100%";
   const n=document.getElementById("next");n.textContent="Try again";n.onclick=()=>{location.reload()};
  } else render();
 };
+// The finish screen used to offer only "Try again": the busiest page on the
+// site ended in a dead end. Now it hands the student their next step.
+function nextUp(s){
+ const missed = s<total;
+ const drill = missed
+  ? `<a href="/amino-acid-one-letter-code-quiz.html"><b>Drill the 9 tricky one-letter codes</b><span>the ones that trip people up</span></a>`
+  : "";
+ return `<div class="nextup"><h3>Keep going</h3>`+
+  `<a class="first" href="/practice.html"><b>Biochem practice questions</b><span>7 subjects, 3 levels deep</span></a>`+
+  drill+
+  `<a href="/daily-question.html"><b>Question of the day</b><span>one a day, keep a streak</span></a>`+
+  `<a href="/peptide-charge-calculator.html"><b>Peptide charge &amp; pI calculator</b><span>use the codes on a real peptide</span></a>`+
+  `<button type="button" class="sharescore" id="sharescore">Send this quiz to a classmate</button></div>`;
+}
+function shareScore(s){
+ const url="https://biochemtools.com/quiz.html", text=`I got ${s}/${total} on the amino acid quiz. Beat it:`;
+ const b=document.getElementById("sharescore");
+ if(navigator.share){navigator.share({title:"Amino acid quiz",text:text,url:url}).catch(()=>{});return;}
+ const done=()=>{if(b)b.textContent="Link copied, paste it to your group chat";};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text+" "+url).then(done).catch(()=>{});}
+}
 document.querySelectorAll(".mode").forEach(m=>m.onclick=()=>{
  document.querySelectorAll(".mode").forEach(x=>x.classList.remove("active"));
  m.classList.add("active");mode=m.dataset.mode;start();

@@ -174,6 +174,7 @@
 
  <div class="card">
   <h2 style="margin-top:0">Worked example: pI of DKHEYR by hand</h2>
+  <p class="note"><b>This example always uses DKHEYR</b>, the peptide the calculator opens with. The numbers for the peptide you typed are in the step-by-step table above.</p>
   <p class="note">DKHEYR has 8 ionizable groups: the N-terminus, C-terminus, and one charged side chain per residue. At pH 7.0, Henderson-Hasselbalch gives each group's fractional charge:</p>
   <table>
    <thead><tr><th>Group</th><th>pKa</th><th>Type</th><th>Charge at pH 7.0</th></tr></thead>
@@ -293,7 +294,7 @@ function update(){
  document.getElementById("pi").textContent=pI(G).toFixed(2);
  const tb=document.querySelector("#work tbody");tb.innerHTML="";
  G.forEach(grp=>{const q=gCharge(grp,pH);const cls=q>0?"chg-pos":q<0?"chg-neg":"";
-  tb.innerHTML+=`<tr><td>${grp.n}</td><td>${grp.t}</td><td>${grp.pka.toFixed(1)}</td><td class="${cls}">${(q>=0?"+":"")+q.toFixed(2)}</td></tr>`;});
+  tb.innerHTML+=`<tr><td>${grp.n}</td><td>${grp.t}</td><td>${grp.pka.toFixed(2).replace(/0$/,"")}</td><td class="${cls}">${(q>=0?"+":"")+q.toFixed(2)}</td></tr>`;});
  tb.innerHTML+=`<tr><td colspan="3" style="text-align:right;font-weight:600">Net charge</td><td style="font-weight:600">${(nc>=0?"+":"")+nc.toFixed(2)}</td></tr>`;
  drawMarker(pH);
 }
