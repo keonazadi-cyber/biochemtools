@@ -95,6 +95,18 @@
  .grid th{background:var(--card);color:var(--muted)}
  .ans{display:none;border-top:1px dashed var(--line);margin-top:.7rem;padding-top:.7rem;color:var(--muted);font-size:.9rem}
  body.show-answers .ans{display:block}
+ .grid td.in{padding:0}
+ .grid input{width:100%;height:100%;min-height:2.4rem;box-sizing:border-box;border:0;background:transparent;color:var(--txt);font:600 .95rem ui-monospace,SFMono-Regular,Menlo,monospace;text-align:center;letter-spacing:.03em;outline:none}
+ .grid input:focus{background:rgba(232,176,75,.1);box-shadow:inset 0 0 0 2px var(--out)}
+ .grid td.ok{background:rgba(111,181,159,.18)}.grid td.ok input{color:#8fd4bd}
+ .grid td.no{background:rgba(226,75,74,.16)}.grid td.no input{color:#f08d8c}
+ .acts{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-top:.55rem}
+ .acts button{background:transparent;border:1px solid var(--line);color:var(--txt);padding:.5rem .95rem;border-radius:9px;cursor:pointer;font:inherit;font-size:.88rem;min-height:40px}
+ .acts button.chk{border-color:var(--out);color:var(--out);font-weight:600}
+ .acts .res{font-size:.88rem;color:var(--muted)}
+ .acts .res.allok{color:#8fd4bd;font-weight:600}
+ .prob.open .ans{display:block}
+ .dilink{display:inline-block;margin-top:.2rem;color:var(--out);font-weight:600;text-decoration:underline;text-underline-offset:3px}
  details{border:1px solid var(--line);border-radius:10px;padding:.75rem 1rem;margin:.6rem 0;background:var(--bg)}
  details summary{cursor:pointer;font-weight:600}
  details p{margin:.7rem 0 .2rem;color:var(--muted)}
@@ -103,6 +115,9 @@
   .prob{break-inside:avoid;border-color:#999}
   body{background:#fff;color:#000}
   .grid th,.grid td{border-color:#666}
+  .acts{display:none!important}
+  .grid td.ok,.grid td.no{background:none}
+  .grid input{color:#000}
  }
 </style>
 </head>
@@ -113,7 +128,8 @@
 </div></div>
 <header>
  <h1>Punnett square practice problems</h1>
- <p>A fresh worksheet every time you click. Blank grids to fill in, and a full answer key you can show, hide, or leave off the printout.</p>
+ <p>A fresh worksheet every time you click. Type into each square, press Check, and see which boxes you got right. Or print it blank, with the answer key on or off.</p>
+ <p><a class="dilink" href="#dihybrid" id="dijump">Only dihybrid crosses (16 squares) &rarr;</a></p>
 </header>
 <main>
  <div class="card">
@@ -131,6 +147,9 @@
   </div>
  </div>
  <div id="sheet"></div>
+
+ <h2 id="dihybrid-practice">Dihybrid cross Punnett square practice</h2>
+ <p>A dihybrid cross follows two genes at once, so each parent heterozygous at both (like RrYy) makes four gamete types and the square has 16 boxes. Write the four gametes along each side, fill every box with one allele of each gene from its row and its column, then count. RrYy x RrYy gives the classic 9:3:3:1 phenotype ratio. <a class="dilink" href="#dihybrid">Practice dihybrid crosses only &rarr;</a></p>
 
  <h2>How to work one by hand</h2>
  <p>Put one parent's gametes along the top and the other's down the side. Fill each box with the allele from its row plus the allele from its column, writing the dominant one first so Aa never reads as aA. Then count.</p>
@@ -194,7 +213,10 @@ function gridHtml(rows,cols,cells,reveal){
  let k=0;
  for(const r of rows){
   h+="<tr><th>"+r+"</th>";
-  for(let i=0;i<cols.length;i++) h+="<td>"+(reveal?cells[k++]:(k++,"&nbsp;"))+"</td>";
+  for(let i=0;i<cols.length;i++){
+   if(reveal) h+="<td>"+cells[k++]+"</td>";
+   else h+='<td class="in"><input data-k="'+(k++)+'" maxlength="6" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Box '+r+' by '+cols[i]+'"></td>';
+  }
   h+="</tr>";
  }
  return h+"</table>";
@@ -205,9 +227,9 @@ function render(){
  if(levels.test) pool.push(()=>monoProblem(true));
  if(levels.di) pool.push(diProblem);
  if(!pool.length){ $("sheet").innerHTML='<p class="note">Pick at least one problem type.</p>'; $("mixnote").textContent=""; return; }
- let html="";
+ let html=""; PROBS=[];
  for(let n=1;n<=8;n++){
-  const p=pool[rnd(pool.length)]();
+  const p=pool[rnd(pool.length)](); PROBS.push(p);
   const names=Array.isArray(p.trait[0])? p.trait.map(t=>t[0]+" / "+t[1]).join(" and ") : p.trait[0]+" / "+p.trait[1];
   const phLine=Object.entries(p.ph).map(([k,v])=>k+" "+v+"/"+p.cells.length).join(", ");
   const gtLine=Object.entries(p.gt).sort().map(([k,v])=>k+" "+v).join(", ");
@@ -215,12 +237,63 @@ function render(){
   html+='<div class="prob"><h3>'+n+". "+p.kind+"</h3>"+
    '<p class="q">Trait: '+names+'. Cross <b>'+p.p1+"</b> x <b>"+p.p2+"</b>. Fill the square, then give the genotype and phenotype ratios.</p>"+
    gridHtml(p.rows,p.cols,p.cells,false)+
+   '<div class="acts"><button type="button" class="chk" data-n="'+(n-1)+'">Check</button><span class="res" aria-live="polite"></span></div>'+
    '<div class="ans"><b>Answer.</b> '+gridHtml(p.rows,p.cols,p.cells,true)+
    "Genotypes: "+gtLine+". Phenotypes: "+phLine+". Phenotype ratio "+ratio+".</div></div>";
  }
  $("sheet").innerHTML=html;
  $("mixnote").textContent="8 problems";
 }
+// The grids used to be blank table cells: a printout, not a practice page. Each box
+// is now an input, and Check marks every box on its own (Keon's pick, 12/22).
+let PROBS=[];
+// Same genotype however it is typed: Aa = aA, and gene order does not matter (PpLl = LlPp).
+function canon(g, letters){
+ g=(g||"").replace(/[^A-Za-z]/g,"");
+ const by={};
+ for(const ch of g){ const k=ch.toLowerCase(); (by[k]=by[k]||[]).push(ch); }
+ const keys=Object.keys(by);
+ if(keys.some(k=>!letters.includes(k))) return "?"+g;
+ return letters.map(k=>(by[k]||[]).sort((a,b)=>a===a.toUpperCase()?-1:(b===b.toUpperCase()?1:0)).join("")).join("");
+}
+function letters(p){ return p.L2?[p.L.toLowerCase(),p.L2.toLowerCase()]:[p.L.toLowerCase()]; }
+function checkProb(i){
+ const box=document.querySelectorAll(".prob")[i], p=PROBS[i], ls=letters(p);
+ let right=0, filled=0;
+ box.querySelectorAll(".grid input").forEach(inp=>{
+  const td=inp.parentNode, want=p.cells[+inp.dataset.k];
+  td.classList.remove("ok","no");
+  if(!inp.value.trim()) return;
+  filled++;
+  const ok=canon(inp.value,ls)===canon(want,ls);
+  td.classList.add(ok?"ok":"no"); if(ok) right++;
+ });
+ const res=box.querySelector(".res"), n=p.cells.length;
+ res.className="res";
+ if(!filled){ res.textContent="Fill in some boxes first."; return; }
+ if(right===n){ res.textContent="All "+n+" right. Now give the ratios, then check the key."; res.classList.add("allok"); }
+ else res.textContent=right+" of "+n+" right"+(filled<n?" ("+(n-filled)+" still blank)":"")+".";
+ if(right<n && !box.querySelector(".showone")){
+  const b=document.createElement("button"); b.type="button"; b.className="showone"; b.textContent="Show this answer";
+  b.onclick=()=>{ const o=box.classList.toggle("open"); b.textContent=o?"Hide this answer":"Show this answer"; };
+  box.querySelector(".acts").insertBefore(b,res);
+ }
+ if(right===n){ box.classList.add("open"); const sb=box.querySelector(".showone"); if(sb) sb.textContent="Hide this answer"; }
+}
+$("sheet").addEventListener("click",e=>{ const b=e.target.closest(".chk"); if(b) checkProb(+b.dataset.n); });
+$("sheet").addEventListener("input",e=>{ if(e.target.matches(".grid input")) e.target.parentNode.classList.remove("ok","no"); });
+$("sheet").addEventListener("keydown",e=>{
+ if(e.key!=="Enter"||!e.target.matches(".grid input")) return;
+ e.preventDefault(); checkProb([...document.querySelectorAll(".prob")].indexOf(e.target.closest(".prob")));
+});
+// #dihybrid opens straight into dihybrid-only problems, for people who searched for that.
+function applyHash(){
+ if(location.hash!=="#dihybrid") return;
+ levels={mono:false,test:false,di:true};
+ document.querySelectorAll("[data-lvl]").forEach(b=>b.setAttribute("aria-pressed",levels[b.dataset.lvl]));
+ render(); $("sheet").scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange",applyHash);
 $("gen").onclick=()=>{ seed=(Math.imul(seed,7919)+Date.now())>>>0; render(); };
 $("toggle").onclick=e=>{ const on=document.body.classList.toggle("show-answers");
  e.target.setAttribute("aria-pressed",on); e.target.textContent=on?"Hide answers":"Show answers"; };
@@ -228,7 +301,7 @@ $("print").onclick=()=>window.print();
 document.querySelectorAll("[data-lvl]").forEach(b=>b.onclick=()=>{
  levels[b.dataset.lvl]=!levels[b.dataset.lvl];
  b.setAttribute("aria-pressed",levels[b.dataset.lvl]); render(); });
-seed=20260804; render();
+seed=20260804; render(); applyHash();
 
 (function(){
  // the generated answers must match the genetics, or the worksheet teaches errors
