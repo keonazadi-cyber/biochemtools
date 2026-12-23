@@ -128,7 +128,7 @@
   </div>
  </div>
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem" id="outlbl">Stock volume V₁</div><div class="v" id="outval" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem" id="outlbl">Stock volume V₁</div><div class="v" id="outval" aria-live="polite">n/a</div></div>
   <div class="work" id="work"></div>
  </div>
  <h2>How to dilute a solution step by step</h2>
@@ -195,17 +195,17 @@ function calc(){
  const C1=+$("C1").value,V1=+$("V1").value,C2=+$("C2").value,V2=+$("V2").value;
  let val,work;
  const invalid=["C1","V1","C2","V2"].filter(k=>k!==solveFor).some(k=>+$(k).value<=0);
- if(invalid){$("outlbl").textContent=LBL[solveFor];$("outval").textContent=", ";$("work").textContent="Concentrations and volumes must all be greater than 0.";return;}
+ if(invalid){$("outlbl").textContent=LBL[solveFor];$("outval").textContent="n/a";$("work").textContent="Concentrations and volumes must all be greater than 0.";return;}
  if(solveFor==="V1"){val=C2*V2/C1;work=`V₁ = C₂V₂ / C₁ = (${C2} × ${V2}) / ${C1} = ${fmt(val)} mL\n`;if(isFinite(val)&&V2)work+=`Solvent to add = V₂ − V₁ = ${V2} − ${fmt(val)} = ${fmt(V2-val)} mL`;}
  else if(solveFor==="C2"){val=C1*V1/V2;work=`C₂ = C₁V₁ / V₂ = (${C1} × ${V1}) / ${V2} = ${fmt(val)} M`;}
  else if(solveFor==="V2"){val=C1*V1/C2;work=`V₂ = C₁V₁ / C₂ = (${C1} × ${V1}) / ${C2} = ${fmt(val)} mL`;}
  else {val=C2*V2/V1;work=`C₁ = C₂V₂ / V₁ = (${C2} × ${V2}) / ${V1} = ${fmt(val)} M`;}
  $("outlbl").textContent=LBL[solveFor];
- $("outval").textContent=isFinite(val)?fmt(val)+(solveFor[0]==="C"?" M":" mL"):", ";
+ $("outval").textContent=isFinite(val)?fmt(val)+(solveFor[0]==="C"?" M":" mL"):"n/a";
  if(isFinite(val))$(solveFor).value=+val.toFixed(4);
  $("work").textContent=work;
 }
-function fmt(x){return isFinite(x)?(Math.abs(x)>=100?x.toFixed(1):x.toFixed(3).replace(/\.?0+$/,"")):", ";}
+function fmt(x){return isFinite(x)?(Math.abs(x)>=100?x.toFixed(1):x.toFixed(3).replace(/\.?0+$/,"")):"n/a";}
 document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#modes button").forEach(x=>x.classList.remove("on"));b.classList.add("on");solveFor=b.dataset.s;calc();});
 ["C1","V1","C2","V2"].forEach(id=>$(id).addEventListener("input",calc));
 calc();

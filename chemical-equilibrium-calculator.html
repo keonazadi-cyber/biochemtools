@@ -126,7 +126,7 @@
    <tbody>
     <tr><td>Initial</td><td id="iA">0.500</td><td>0</td><td>0</td></tr>
     <tr><td>Change</td><td>−x</td><td>+x</td><td>+x</td></tr>
-    <tr style="font-weight:600" aria-live="polite"><td>Equilibrium</td><td id="eA">, </td><td id="eB">, </td><td id="eC">, </td></tr>
+    <tr style="font-weight:600" aria-live="polite"><td>Equilibrium</td><td id="eA">n/a</td><td id="eB">n/a</td><td id="eC">n/a</td></tr>
    </tbody>
   </table>
   </div>
@@ -148,7 +148,7 @@
    <div><label>[C] now (M)</label><input id="Cq" type="number" step="any" value="0.150"></div>
    <div><label>Keq (same reaction)</label><input id="keq2" type="number" step="any" value="0.0400"></div>
   </div>
-  <div class="out shift" aria-live="polite"><div style="color:var(--muted);font-size:.85rem">Q vs Keq</div><div class="v" id="qOut">, </div></div>
+  <div class="out shift" aria-live="polite"><div style="color:var(--muted);font-size:.85rem">Q vs Keq</div><div class="v" id="qOut">n/a</div></div>
   <div class="work" id="qWork"></div>
  </div>
 
@@ -158,7 +158,7 @@
    <div><label>Keq</label><input id="keq3" type="number" step="any" value="5200"></div>
    <div><label>Temperature (K)</label><input id="T" type="number" step="any" value="298.15"></div>
   </div>
-  <div class="out" aria-live="polite"><div style="color:var(--muted);font-size:.85rem">ΔG°</div><div class="v" id="dgOut">, </div></div>
+  <div class="out" aria-live="polite"><div style="color:var(--muted);font-size:.85rem">ΔG°</div><div class="v" id="dgOut">n/a</div></div>
   <div class="work" id="dgWork"></div>
   <p class="note">Same relationship the <a href="/gibbs-free-energy-calculator.html">Gibbs free energy calculator</a> and <a href="/nernst-equation-calculator.html">Nernst equation calculator</a> both build on, ΔG° = −RT ln(K), just with K in place of the reaction-quotient term.</p>
   <p class="note"><b>Don't confuse ΔG° with ΔG.</b> ΔG° is the <i>standard-state</i> value (all species at 1 M) and is fixed for a reaction at a given temperature. The actual free-energy change under real conditions is ΔG = ΔG° + RT ln Q, equivalently ΔG = RT ln(Q/K). This is the bridge between the two cards above: when Q &lt; K, ln(Q/K) is negative, so ΔG &lt; 0 and the forward reaction is spontaneous right now, the same forward shift the Q-vs-K comparison predicts. A reaction with a positive ΔG° can still run forward if Q is kept low enough, which is exactly how coupled reactions in metabolism work.</p>
@@ -201,10 +201,10 @@ const $=id=>document.getElementById(id);
 function calcIce(){
  const A0=+$("A0").value, Keq=+$("keq").value;
  $("iA").textContent=A0;
- if(A0<=0||Keq<0){$("eA").textContent=", ";$("eB").textContent=", ";$("eC").textContent=", ";$("iceWork").textContent="";return;}
+ if(A0<=0||Keq<0){$("eA").textContent="n/a";$("eB").textContent="n/a";$("eC").textContent="n/a";$("iceWork").textContent="";return;}
  const x=(-Keq+Math.sqrt(Keq*Keq+4*Keq*A0))/2;
  const Aeq=A0-x, Beq=x, Ceq=x;
- if(!isFinite(x)||Aeq<0){$("eA").textContent=", ";$("eB").textContent=", ";$("eC").textContent=", ";$("iceWork").textContent="That Keq is too large to compute here. Try a value below about 1e150.";return;}
+ if(!isFinite(x)||Aeq<0){$("eA").textContent="n/a";$("eB").textContent="n/a";$("eC").textContent="n/a";$("iceWork").textContent="That Keq is too large to compute here. Try a value below about 1e150.";return;}
  $("eA").textContent=Aeq.toFixed(4);
  $("eB").textContent=Beq.toFixed(4);
  $("eC").textContent=Ceq.toFixed(4);
@@ -220,11 +220,11 @@ Check: [B][C]/[A] = ${(Beq*Ceq/Aeq).toFixed(4)} (should equal Keq = ${Keq})`;
 }
 function calcQ(){
  const A=+$("Aq").value, B=+$("Bq").value, C=+$("Cq").value, Keq=+$("keq2").value;
- if(A<=0){$("qOut").textContent=", ";$("qWork").textContent="[A] must be greater than 0.";return;}
+ if(A<=0){$("qOut").textContent="n/a";$("qWork").textContent="[A] must be greater than 0.";return;}
  const Q=B*C/A;
  const out=$("qOut"), work=$("qWork");
  out.classList.remove("fwd","rev");
- if(!isFinite(Q)){out.textContent=", ";work.textContent="Those concentrations are too large to compute.";return;}
+ if(!isFinite(Q)){out.textContent="n/a";work.textContent="Those concentrations are too large to compute.";return;}
  let verdict, cls;
  if(Math.abs(Q-Keq)<1e-9){verdict="At equilibrium, no net shift";cls="";}
  else if(Q<Keq){verdict="Q < K, shifts forward (toward products)";cls="fwd";}
@@ -236,9 +236,9 @@ function calcQ(){
 function calcDg(){
  const Keq=+$("keq3").value, T=+$("T").value;
  const R=0.008314; // kJ/mol·K
- if(Keq<=0||T<=0){$("dgOut").textContent=", ";$("dgWork").textContent="Keq and T must both be greater than 0.";return;}
+ if(Keq<=0||T<=0){$("dgOut").textContent="n/a";$("dgWork").textContent="Keq and T must both be greater than 0.";return;}
  const dg=-R*T*Math.log(Keq);
- if(!isFinite(dg)){$("dgOut").textContent=", ";$("dgWork").textContent="Those values are too extreme to compute. Try a smaller Keq or temperature.";return;}
+ if(!isFinite(dg)){$("dgOut").textContent="n/a";$("dgWork").textContent="Those values are too extreme to compute. Try a smaller Keq or temperature.";return;}
  $("dgOut").textContent=dg.toFixed(2)+" kJ/mol";
  $("dgWork").textContent=`ΔG° = −RT ln(K) = −(${R})(${T}) × ln(${Keq}) = −(${(R*T).toFixed(3)}) × ${Math.log(Keq).toFixed(3)} = ${dg.toFixed(2)} kJ/mol\n\n${dg<0?"Negative ΔG°, products favored at equilibrium (K > 1).":dg>0?"Positive ΔG°, reactants favored at equilibrium (K < 1).":"ΔG° = 0, K = 1 exactly, equal favorability."}`;
 }

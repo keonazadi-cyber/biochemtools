@@ -118,12 +118,12 @@
  </div>
  <div class="card">
   <div class="grid">
-   <div class="metric"><div class="lbl">V<sub>max</sub></div><div class="val" id="vmax" aria-live="polite">, </div></div>
-   <div class="metric"><div class="lbl">K<sub>m</sub></div><div class="val" id="km">, </div></div>
-   <div class="metric"><div class="lbl">R² (fit quality)</div><div class="val" id="r2" style="color:var(--data)">, </div></div>
+   <div class="metric"><div class="lbl">V<sub>max</sub></div><div class="val" id="vmax" aria-live="polite">n/a</div></div>
+   <div class="metric"><div class="lbl">K<sub>m</sub></div><div class="val" id="km">n/a</div></div>
+   <div class="metric"><div class="lbl">R² (fit quality)</div><div class="val" id="r2" style="color:var(--data)">n/a</div></div>
   </div>
   <canvas id="plot" width="700" height="280" role="img" aria-label="Scatter plot of your data points with the fitted Michaelis-Menten curve overlaid. Exact Vmax, Km, and R squared values are shown above."></canvas>
-  <p class="note"><span style="color:var(--data)">●</span> your data &nbsp; <span style="color:var(--fit)">, </span> fitted Michaelis-Menten curve. Dashed lines mark V<sub>max</sub> and K<sub>m</sub> (where v = ½V<sub>max</sub>).</p>
+  <p class="note"><span style="color:var(--data)">●</span> your data &nbsp; <span style="color:var(--fit)">&#9473;&#9473;</span> fitted Michaelis-Menten curve. Dashed lines mark V<sub>max</sub> and K<sub>m</sub> (where v = ½V<sub>max</sub>).</p>
   <div class="work" id="work"></div>
  </div>
  <h2>How to find Km and Vmax from data</h2>
@@ -204,17 +204,18 @@ function parse(){
 }
 function fit(){
  const pts=parse();
- if(pts.length<2){$("parsed").innerHTML='<span class="inline-warn">Enter at least 2 valid data points ([S] > 0, v > 0).</span>';$("vmax").textContent=", ";$("km").textContent=", ";$("r2").textContent=", ";$("work").textContent="";draw(pts,null);return;}
+ if(pts.length<2){$("parsed").innerHTML='<span class="inline-warn">Enter at least 2 valid data points ([S] > 0, v > 0).</span>';$("vmax").textContent="n/a";$("km").textContent="n/a";$("r2").textContent="n/a";$("work").textContent="";draw(pts,null);return;}
  // Lineweaver-Burk linear regression: x=1/S, y=1/v
  const n=pts.length;let sx=0,sy=0,sxy=0,sx2=0;
  const X=pts.map(p=>1/p.s),Y=pts.map(p=>1/p.v);
  for(let i=0;i<n;i++){sx+=X[i];sy+=Y[i];sxy+=X[i]*Y[i];sx2+=X[i]*X[i];}
  const denom=n*sx2-sx*sx;
- if(Math.abs(denom)<1e-12){$("parsed").innerHTML='<span class="inline-warn">All [S] values are identical. Enter at least two different [S] values to fit a line.</span>';$("vmax").textContent=", ";$("km").textContent=", ";$("r2").textContent=", ";$("work").textContent="";draw(pts,null);return;}
+ if(Math.abs(denom)<1e-12){$("parsed").innerHTML='<span class="inline-warn">All [S] values are identical. Enter at least two different [S] values to fit a line.</span>';$("vmax").textContent="n/a";$("km").textContent="n/a";$("r2").textContent="n/a";$("work").textContent="";draw(pts,null);return;}
  $("parsed").textContent=pts.length+" points read.";
  const m=(n*sxy-sx*sy)/denom;
  const b=(sy-m*sx)/n;
- if(Math.abs(b)<1e-12){$("parsed").innerHTML+=' <span class="inline-warn">This data doesn\'t show saturation (fits a straight line through the origin), so Vmax can\'t be determined.</span>';$("vmax").textContent=", ";$("km").textContent=", ";$("r2").textContent=", ";$("work").textContent="";draw(pts,null);return;}
+ if(Math.abs(b)<1e-12){$("parsed").innerHTML+=' <span class="inline-warn">This data doesn\'t show saturation (fits a straight line through the origin), so Vmax can\'t be determined.</span>';$("vmax").textContent="n/a";$("km").textContent="n/a";$("r2").textContent="n/a";$("work").textContent="";draw(pts,null);return;}
+ if(b<0||m<0){$("parsed").innerHTML+=' <span class="inline-warn">These points give a negative '+(b<0?'V<sub>max</sub>':'K<sub>m</sub>')+', which is impossible, so they do not fit Michaelis-Menten kinetics. Check the numbers, or add points at higher [S] where v levels off.</span>';$("vmax").textContent="n/a";$("km").textContent="n/a";$("r2").textContent="n/a";$("work").textContent="";draw(pts,null);return;}
  const Vmax=1/b, Km=m*Vmax;
  // R^2 on the linear fit
  const ymean=sy/n;let ssr=0,sst=0;for(let i=0;i<n;i++){const yp=m*X[i]+b;ssr+=(Y[i]-yp)**2;sst+=(Y[i]-ymean)**2;}

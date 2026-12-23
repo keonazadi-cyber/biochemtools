@@ -170,8 +170,8 @@
  <div class="card">
   <div class="factor" id="factor"></div>
   <div class="res">
-   <div class="rbox"><div class="rl">Antibody</div><div class="rv" id="abv" aria-live="polite">, </div><div class="rs">add this much stock</div></div>
-   <div class="rbox dil"><div class="rl">Diluent</div><div class="rv" id="dilv" aria-live="polite">, </div><div class="rs">buffer to make up the rest</div></div>
+   <div class="rbox"><div class="rl">Antibody</div><div class="rv" id="abv" aria-live="polite">n/a</div><div class="rs">add this much stock</div></div>
+   <div class="rbox dil"><div class="rl">Diluent</div><div class="rv" id="dilv" aria-live="polite">n/a</div><div class="rs">buffer to make up the rest</div></div>
   </div>
   <div id="pipnote"></div>
   <div class="work" id="workbox"></div>
@@ -258,11 +258,11 @@ function calc(){
   const work=+$("work").value;
   Vfinal=(+$("vol2").value)*unit;
   N = (work>0)? stock/work : NaN;
-  src=`Stock ${stock} µg/mL → working ${work} µg/mL  =  1:${isFinite(N)?N.toFixed(N<10?2:0):", "}`;
+  src=`Stock ${stock} µg/mL → working ${work} µg/mL  =  1:${isFinite(N)?N.toFixed(N<10?2:0):"n/a"}`;
  }
  const bad = !(N>1) || !(Vfinal>0) || !isFinite(N);
  if(bad){
-  $("factor").innerHTML=""; $("abv").textContent=", "; $("dilv").textContent=", ";
+  $("factor").innerHTML=""; $("abv").textContent="n/a"; $("dilv").textContent="n/a";
   $("pipnote").innerHTML=""; $("workbox").textContent="Enter a dilution factor above 1 and a positive final volume.";
   return;
  }

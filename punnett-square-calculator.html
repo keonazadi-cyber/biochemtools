@@ -209,10 +209,12 @@ const $=id=>document.getElementById(id);
 function genes(g){
  // split genotype into gene pairs by letter (case-insensitive grouping)
  const letters=g.replace(/[^A-Za-z]/g,"");
+ if(!letters)throw "Type a genotype for each parent, like Aa.";
  if(letters.length%2!==0)throw "Each gene needs 2 alleles (e.g. Aa or AaBb).";
  const pairs=[];for(let i=0;i<letters.length;i+=2)pairs.push([letters[i],letters[i+1]]);
  // validate each pair is same letter
  for(const p of pairs){if(p[0].toLowerCase()!==p[1].toLowerCase())throw "Alleles in a gene must match letters (e.g. Aa, not Ab).";}
+ if(new Set(pairs.map(p=>p[0].toLowerCase())).size!==pairs.length)throw "Use a different letter for each gene, like AaBb.";
  return pairs;
 }
 function gametes(pairs){
@@ -241,6 +243,8 @@ function run(){
  try{
   const g1=genes($("p1").value),g2=genes($("p2").value);
   if(g1.length!==g2.length)throw "Both parents must have the same number of genes.";
+  const ltr=g=>g.map(p=>p[0].toLowerCase()).sort().join("");
+  if(ltr(g1)!==ltr(g2))throw "Both parents must use the same gene letters, like Aa and aa.";
   $("err").textContent="";
   const n=g1.length;
   const ga1=gametes(g1),ga2=gametes(g2);
@@ -254,7 +258,7 @@ function run(){
   $("square").innerHTML=html;
   $("geno").innerHTML=ratio(geno).map(([k,r,c])=>`<div class="row"><span>${k}</span><span>${r} <span style="color:var(--muted)">(${c}/${ga1.length*ga2.length})</span></span></div>`).join("");
   $("pheno").innerHTML=ratio(phe).map(([k,r,c])=>`<div class="row"><span>${k}</span><span>${r} <span style="color:var(--muted)">(${c}/${ga1.length*ga2.length})</span></span></div>`).join("");
- }catch(e){$("err").textContent=e;}
+ }catch(e){$("err").textContent=e;["square","geno","pheno"].forEach(id=>$(id).innerHTML="");}
 }
 document.querySelectorAll(".ex button").forEach(b=>b.onclick=()=>{$("p1").value=b.dataset.a;$("p2").value=b.dataset.b;run();});
 ["p1","p2"].forEach(id=>$(id).addEventListener("input",run));

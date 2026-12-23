@@ -274,12 +274,20 @@ function gCharge(grp,pH){return grp.t==="base"?1/(1+Math.pow(10,pH-grp.pka)):-1/
 function net(g,pH){return g.reduce((s,x)=>s+gCharge(x,pH),0);}
 function pI(g){let lo=0,hi=14;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(net(g,m)>0)lo=m;else hi=m;}return (lo+hi)/2;}
 let G=[];
+const T3={ALA:"A",ARG:"R",ASN:"N",ASP:"D",CYS:"C",GLN:"Q",GLU:"E",GLY:"G",HIS:"H",ILE:"I",LEU:"L",LYS:"K",MET:"M",PHE:"F",PRO:"P",SER:"S",THR:"T",TRP:"W",TYR:"Y",VAL:"V"};
+// Ala-Gly-Lys or AlaGlyLys is three residues, not nine. Plain capitals with no separator stay one-letter.
+function fromThree(t){
+ let c=t.split(/[^A-Za-z]+/).filter(Boolean);
+ if(c.length<2){ if(!/^([A-Z][a-z]{2})+$/.test(t)) return ""; c=t.match(/.{3}/g); }
+ return c.every(x=>T3[x.toUpperCase()])?c.map(x=>T3[x.toUpperCase()]).join(""):"";
+}
 function parse(){
- let raw=document.getElementById("seq").value.toUpperCase().replace(/[^A-Z]/g,"");
+ const typed=document.getElementById("seq").value.trim(), three=fromThree(typed);
+ let raw=three||typed.toUpperCase().replace(/[^A-Z]/g,"");
  const bad=[...raw].filter(c=>!VALID.includes(c));
  const seq=[...raw].filter(c=>VALID.includes(c)).join("");
  const w=document.getElementById("warn");
- if(bad.length){w.style.display="block";w.textContent="Ignored invalid letters: "+[...new Set(bad)].join(", ");}else w.style.display="none";
+ if(bad.length){w.style.display="block";w.textContent="Ignored invalid letters: "+[...new Set(bad)].join(", ");}else if(three){w.style.display="block";w.textContent="Read as three-letter codes: "+three;}else w.style.display="none";
  G=groups(seq);
  drawCurve();   // creates ctx, then calls update()
 }

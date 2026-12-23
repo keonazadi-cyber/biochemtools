@@ -141,10 +141,10 @@
  </div>
 
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Concentration</div><div class="v" id="concOut" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Concentration</div><div class="v" id="concOut" aria-live="polite">n/a</div></div>
   <div class="ratios">
-   <div class="rbox" id="box280" aria-live="polite"><div class="rlbl">A260 / A280</div><div class="rval" id="r280">, </div><div class="rmsg" id="m280"></div></div>
-   <div class="rbox" id="box230" aria-live="polite"><div class="rlbl">A260 / A230</div><div class="rval" id="r230">, </div><div class="rmsg" id="m230"></div></div>
+   <div class="rbox" id="box280" aria-live="polite"><div class="rlbl">A260 / A280</div><div class="rval" id="r280">n/a</div><div class="rmsg" id="m280"></div></div>
+   <div class="rbox" id="box230" aria-live="polite"><div class="rlbl">A260 / A230</div><div class="rval" id="r230">n/a</div><div class="rmsg" id="m230"></div></div>
   </div>
   <div class="work" id="work"></div>
  </div>
@@ -243,9 +243,9 @@ function calc(){
  const A260=+$("a260").value, dil=+$("dil").value||1, A280=+$("a280").value, A230=+$("a230").value;
  const f=FACTOR[type];
  if(A260<=0||dil<=0){
-  $("concOut").textContent=", ";
-  $("box280").className="rbox";$("r280").textContent=", ";$("m280").textContent="";
-  $("box230").className="rbox";$("r230").textContent=", ";$("m230").textContent="";
+  $("concOut").textContent="n/a";
+  $("box280").className="rbox";$("r280").textContent="n/a";$("m280").textContent="";
+  $("box230").className="rbox";$("r230").textContent="n/a";$("m230").textContent="";
   $("work").textContent="Enter a positive A260 and a dilution factor of at least 1.";
   return;
  }
@@ -266,7 +266,7 @@ function calc(){
   else { cls="warn"; msg=type==="RNA"?"high, check for other absorbing species":"high, possible RNA carryover in a DNA prep"; }
   b280.className="rbox "+cls; $("r280").textContent=r.toFixed(2); $("m280").textContent=msg;
   w+=`\nA260/A280 = ${A260}/${A280} = ${r.toFixed(2)}   → ${msg}`;
- } else { b280.className="rbox"; $("r280").textContent=", "; $("m280").textContent="enter A280"; }
+ } else { b280.className="rbox"; $("r280").textContent="n/a"; $("m280").textContent="enter A280"; }
 
  // 260/230
  const b230=$("box230");
@@ -278,7 +278,7 @@ function calc(){
   else { cls="warn"; msg="high, unusual; recheck the blank/baseline"; }
   b230.className="rbox "+cls; $("r230").textContent=r.toFixed(2); $("m230").textContent=msg;
   w+=`\nA260/A230 = ${A260}/${A230} = ${r.toFixed(2)}   → ${msg}`;
- } else { b230.className="rbox"; $("r230").textContent=", "; $("m230").textContent="optional"; }
+ } else { b230.className="rbox"; $("r230").textContent="n/a"; $("m230").textContent="optional"; }
 
  $("work").textContent=w;
 }

@@ -142,10 +142,10 @@
 
  <div class="card">
   <div class="metrics">
-   <div class="metric"><div class="mlbl">Molecular weight</div><div class="mval" id="mw" aria-live="polite">, </div><div class="msub" id="mwsub"></div></div>
-   <div class="metric blue"><div class="mlbl">Extinction coeff. (280 nm)</div><div class="mval" id="eps" aria-live="polite">, </div><div class="msub" id="epssub"></div></div>
-   <div class="metric"><div class="mlbl">A<sub>280</sub> of 1 mg/mL</div><div class="mval" id="a280" aria-live="polite">, </div><div class="msub" id="a280sub"></div></div>
-   <div class="metric blue"><div class="mlbl">Theoretical pI</div><div class="mval" id="pi" aria-live="polite">, </div><div class="msub" id="pisub"></div></div>
+   <div class="metric"><div class="mlbl">Molecular weight</div><div class="mval" id="mw" aria-live="polite">n/a</div><div class="msub" id="mwsub"></div></div>
+   <div class="metric blue"><div class="mlbl">Extinction coeff. (280 nm)</div><div class="mval" id="eps" aria-live="polite">n/a</div><div class="msub" id="epssub"></div></div>
+   <div class="metric"><div class="mlbl">A<sub>280</sub> of 1 mg/mL</div><div class="mval" id="a280" aria-live="polite">n/a</div><div class="msub" id="a280sub"></div></div>
+   <div class="metric blue"><div class="mlbl">Theoretical pI</div><div class="mval" id="pi" aria-live="polite">n/a</div><div class="msub" id="pisub"></div></div>
   </div>
   <div class="work" id="work"></div>
  </div>
@@ -275,7 +275,7 @@ function calc(){
  else warn.style.display="none";
 
  if(n===0){
-  ["mw","eps","a280","pi"].forEach(id=>$(id).textContent=", ");
+  ["mw","eps","a280","pi"].forEach(id=>$(id).textContent="n/a");
   ["mwsub","epssub","a280sub","pisub"].forEach(id=>$(id).textContent="");
   $("work").textContent="Paste an amino acid sequence above to see its properties.";
   $("comp").innerHTML=""; $("charged").textContent="";

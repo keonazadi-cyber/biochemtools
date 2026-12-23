@@ -166,7 +166,7 @@
 const $=id=>document.getElementById(id);
 function parse(g){
  g=(g||"").replace(/\s/g,"");
- if(g.length!==4) return null;
+ if(!/^[A-Za-z]{4}$/.test(g)) return null;
  const a=g.slice(0,2), b=g.slice(2);
  if(a[0].toLowerCase()!==a[1].toLowerCase()) return null;
  if(b[0].toLowerCase()!==b[1].toLowerCase()) return null;
@@ -189,6 +189,8 @@ function render(){
   $("out").innerHTML='<p class="note" style="color:#e2645e">Each parent needs four letters: two of one gene then two of another, like AaBb or AAbb. The two genes must use different letters.</p>';
   $("square").innerHTML=""; $("legend").innerHTML=""; return;
  }
+ // RrYy and YyRr are the same parent, so line the genes up before comparing
+ if(g1&&g2&&g1.A===g2.B&&g1.B===g2.A){[g2.a,g2.b]=[g2.b,g2.a];[g2.A,g2.B]=[g2.B,g2.A];}
  if(g1.A!==g2.A||g1.B!==g2.B){
   $("out").innerHTML='<p class="note" style="color:#e2645e">Both parents must use the same two gene letters.</p>';
   $("square").innerHTML=""; $("legend").innerHTML=""; return;

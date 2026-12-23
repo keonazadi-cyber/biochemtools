@@ -129,7 +129,7 @@
  </div>
 
  <div class="card">
-  <div class="out" id="outBox"><div style="color:var(--muted);font-size:.85rem">Limiting reagent</div><div class="v" id="limOut" aria-live="polite">, </div><div class="sub" id="excessOut"></div></div>
+  <div class="out" id="outBox"><div style="color:var(--muted);font-size:.85rem">Limiting reagent</div><div class="v" id="limOut" aria-live="polite">n/a</div><div class="sub" id="excessOut"></div></div>
   <div class="work" id="work"></div>
  </div>
 
@@ -200,7 +200,7 @@ function calc(){
  const box=$("outBox");
  box.classList.remove("tie");
  if(mA<=0||mmA<=0||cA<1||mB<=0||mmB<=0||cB<1){
-  $("limOut").textContent=", ";$("excessOut").textContent="";$("work").textContent="Enter positive masses and molar masses, and whole-number coefficients (≥1), for both reactants.";
+  $("limOut").textContent="n/a";$("excessOut").textContent="";$("work").textContent="Enter positive masses and molar masses, and whole-number coefficients (≥1), for both reactants.";
   return;
  }
  const molA=mA/mmA, molB=mB/mmB;

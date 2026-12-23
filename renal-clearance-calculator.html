@@ -115,7 +115,7 @@
   </div>
  </div>
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Clearance</div><div class="v" id="cxval" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Clearance</div><div class="v" id="cxval" aria-live="polite">n/a</div></div>
   <div class="work" id="cxwork"></div>
  </div>
  <div class="card">
@@ -183,8 +183,8 @@ A textbook-normal renal plasma flow, consistent with PAH being almost completely
 const $=id=>document.getElementById(id);
 function calcCx(){
  const ux=+$("ux").value, v=+$("v").value, px=+$("px").value;
- if(px<=0){ $("cxval").textContent=", "; $("cxwork").textContent="Px must be greater than 0."; return; }
- if(ux<=0||v<=0){ $("cxval").textContent=", "; $("cxwork").textContent="Ux and V must both be greater than 0."; return; }
+ if(px<=0){ $("cxval").textContent="n/a"; $("cxwork").textContent="Px must be greater than 0."; return; }
+ if(ux<=0||v<=0){ $("cxval").textContent="n/a"; $("cxwork").textContent="Ux and V must both be greater than 0."; return; }
  const cx = (ux*v)/px;
  $("cxval").textContent = cx.toFixed(1)+" mL/min";
  $("cxwork").textContent = `Cx = (Ux × V) / Px = (${ux} × ${v}) / ${px} = ${cx.toFixed(1)} mL/min`;

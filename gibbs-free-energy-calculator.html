@@ -153,7 +153,7 @@
  </div>
 
  <div class="card">
-  <div class="verdict" id="verdict"><div class="dg" id="dgval" aria-live="polite">, </div><div class="lab" id="dglab"></div></div>
+  <div class="verdict" id="verdict"><div class="dg" id="dgval" aria-live="polite">n/a</div><div class="lab" id="dglab"></div></div>
   <div class="work" id="work"></div>
   <div id="cross"></div>
  </div>
@@ -235,7 +235,7 @@ function show(dg,detail,cross){
 function calc(){
  if(mode==="hs"){
   const dh=+$("dh").value, ds=+$("ds").value, T=toK(+$("temp").value,$("tunit").value);
-  if(T<=0){show(NaN,"Temperature must be above absolute zero (0 K).","");$("dgval").textContent=", ";$("dglab").textContent="Enter a temperature above 0 K";return;}
+  if(T<=0){show(NaN,"Temperature must be above absolute zero (0 K).","");$("dgval").textContent="n/a";$("dglab").textContent="Enter a temperature above 0 K";return;}
   const dsk=ds/1000;
   const dg=dh-T*dsk;
   let w=`ΔG = ΔH − TΔS\n`;
@@ -249,8 +249,8 @@ function calc(){
   show(dg,w,cross);
  } else {
   const dg0=+$("dg0").value, q=+$("q").value, T=toK(+$("qtemp").value,$("qtunit").value);
-  if(q<=0){show(NaN,"Q must be greater than 0.","");$("dgval").textContent=", ";$("dglab").textContent="Enter Q > 0";return;}
-  if(T<=0){show(NaN,"Temperature must be above absolute zero (0 K).","");$("dgval").textContent=", ";$("dglab").textContent="Enter a temperature above 0 K";return;}
+  if(q<=0){show(NaN,"Q must be greater than 0.","");$("dgval").textContent="n/a";$("dglab").textContent="Enter Q > 0";return;}
+  if(T<=0){show(NaN,"Temperature must be above absolute zero (0 K).","");$("dgval").textContent="n/a";$("dglab").textContent="Enter a temperature above 0 K";return;}
   const rtlnq=R*T*Math.log(q);
   const dg=dg0+rtlnq;
   let w=`ΔG = ΔG°′ + RT ln Q\n`;

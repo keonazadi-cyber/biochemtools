@@ -149,11 +149,11 @@
   <canvas id="plot" width="680" height="420" role="img" aria-label="Titration curve of pH versus titrant volume"></canvas>
   <label for="vol" style="margin-top:1rem">Titrant added: <b id="volReadout" style="color:var(--txt)">0.0 mL</b></label>
   <input id="vol" type="range" min="0" max="50" step="0.1" value="0">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">pH at this volume</div><div class="v" id="phOut" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">pH at this volume</div><div class="v" id="phOut" aria-live="polite">n/a</div></div>
   <div class="stats">
-   <div class="sbox"><div class="slbl">Starting pH</div><div class="sval" id="startPh">, </div></div>
-   <div class="sbox"><div class="slbl">Equivalence</div><div class="sval" id="eqPt">, </div></div>
-   <div class="sbox"><div class="slbl" id="halfLbl">Half-eq (pKa)</div><div class="sval" id="halfPt">, </div></div>
+   <div class="sbox"><div class="slbl">Starting pH</div><div class="sval" id="startPh">n/a</div></div>
+   <div class="sbox"><div class="slbl">Equivalence</div><div class="sval" id="eqPt">n/a</div></div>
+   <div class="sbox"><div class="slbl" id="halfLbl">Half-eq (pKa)</div><div class="sval" id="halfPt">n/a</div></div>
   </div>
   <div class="work" id="work"></div>
  </div>
@@ -292,7 +292,7 @@ function draw(Vsel){
 
 function calc(){
  const Ca=+$("Ca").value, Va=+$("Va").value, Ct=+$("Ct").value, pk=+$("pk").value;
- if(!(Ca>0&&Va>0&&Ct>0)){ $("phOut").textContent=", "; ["startPh","eqPt","halfPt"].forEach(id=>$(id).textContent=", "); $("volReadout").textContent="0.0 mL"; const c=$("plot"),g=c.getContext("2d"); g.clearRect(0,0,c.width,c.height); $("work").textContent="Enter positive concentrations and volume."; return; }
+ if(!(Ca>0&&Va>0&&Ct>0)){ $("phOut").textContent="n/a"; ["startPh","eqPt","halfPt"].forEach(id=>$(id).textContent="n/a"); $("volReadout").textContent="0.0 mL"; const c=$("plot"),g=c.getContext("2d"); g.clearRect(0,0,c.width,c.height); $("work").textContent="Enter positive concentrations and volume."; return; }
  Veq = Ca*Va/Ct;                       // equivalence volume (mL)
  maxV = Math.max(Veq*2, Veq+5);        // plot to 2x equivalence
  const slider=$("vol"); slider.max=maxV.toFixed(2); slider.step=(maxV/500).toFixed(4);

@@ -86,7 +86,7 @@ def build(AA, exc, matches):
                   '<script type="application/ld+json">%s</script>' % json.dumps(ld), head, count=1)
     head = head.replace("</style>", """
  table{width:100%;border-collapse:collapse;margin:.9rem 0 .2rem;font-size:.95rem}
- th{text-align:left;color:var(--muted);font-weight:600;font-size:.82rem;text-transform:uppercase;
+ th{text-align:left;color:var(--muted);font-weight:600;font-size:.82rem;
     letter-spacing:.04em;padding:.35rem .9rem .5rem 0;border-bottom:1px solid var(--line)}
  td{padding:.5rem .9rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top}
  tr:last-child td{border-bottom:none}

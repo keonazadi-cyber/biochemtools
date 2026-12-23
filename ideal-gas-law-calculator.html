@@ -119,7 +119,7 @@
   </div>
  </div>
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem" id="outlbl">Pressure P</div><div class="v" id="outval" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem" id="outlbl">Pressure P</div><div class="v" id="outval" aria-live="polite">n/a</div></div>
   <div class="work" id="work"></div>
  </div>
  <h2>How to use PV = nRT</h2>
@@ -169,11 +169,11 @@
 const R=0.08206;let solveFor="P";const $=id=>document.getElementById(id);
 const LBL={P:"Pressure P (atm)",V:"Volume V (L)",n:"Moles n (mol)",T:"Temperature T (K)"};
 const U={P:" atm",V:" L",n:" mol",T:" K"};
-function fmt(x){return isFinite(x)?(+x.toPrecision(5)).toString():", ";}
+function fmt(x){return isFinite(x)?(+x.toPrecision(5)).toString():"n/a";}
 function calc(){
  ["P","V","n","T"].forEach(k=>$(k).disabled=(k===solveFor));
  const P=+$("P").value,V=+$("V").value,n=+$("n").value,T=+$("T").value;let val,work;
- if(solveFor!=="T"&&T<=0){$("outlbl").textContent=LBL[solveFor];$("outval").textContent=", ";$("work").textContent="Temperature must be above absolute zero (0 K).";return;}
+ if(solveFor!=="T"&&T<=0){$("outlbl").textContent=LBL[solveFor];$("outval").textContent="n/a";$("work").textContent="Temperature must be above absolute zero (0 K).";return;}
  if(solveFor==="P"){val=n*R*T/V;work=`P = nRT / V = (${n} × 0.08206 × ${T}) / ${V} = ${fmt(val)} atm`;}
  else if(solveFor==="V"){val=n*R*T/P;work=`V = nRT / P = (${n} × 0.08206 × ${T}) / ${P} = ${fmt(val)} L`;}
  else if(solveFor==="n"){val=P*V/(R*T);work=`n = PV / RT = (${P} × ${V}) / (0.08206 × ${T}) = ${fmt(val)} mol`;}

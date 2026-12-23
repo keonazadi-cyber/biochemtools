@@ -132,8 +132,8 @@
  </div>
 
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Empirical formula</div><div class="v" id="empOut" aria-live="polite">, </div></div>
-  <div class="out mol" id="molBox"><div style="color:var(--muted);font-size:.85rem">Molecular formula</div><div class="v" id="molOut" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Empirical formula</div><div class="v" id="empOut" aria-live="polite">n/a</div></div>
+  <div class="out mol" id="molBox"><div style="color:var(--muted);font-size:.85rem">Molecular formula</div><div class="v" id="molOut" aria-live="polite">n/a</div></div>
   <div class="work" id="work"></div>
  </div>
 
@@ -214,7 +214,7 @@ function calc(){
   if(amt>0 && am>0) els.push({sym,amt,am});
  }
  if(els.length<2){
-  $("empOut").textContent=", ";$("molOut").textContent=", ";$("molBox").style.display="none";
+  $("empOut").textContent="n/a";$("molOut").textContent="n/a";$("molBox").style.display="none";
   $("work").textContent="Enter at least two elements, each with a positive amount and atomic mass.";
   return;
  }
@@ -257,7 +257,7 @@ function calc(){
   w+=`\n\nStep 4, molecular formula:\n  n = molar mass / empirical mass = ${mm} / ${efMass.toFixed(2)} = ${(mm/efMass).toFixed(2)} ≈ ${n}\n  multiply each subscript by ${n}  →  ${mfText}`;
  } else {
   $("molBox").style.display="none";
-  $("molOut").textContent=", ";
+  $("molOut").textContent="n/a";
   w+=`\n\nStep 4. Enter the compound's molar mass above to get the molecular formula.`;
  }
  $("work").textContent=w;

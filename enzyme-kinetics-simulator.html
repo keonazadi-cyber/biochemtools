@@ -59,6 +59,7 @@
  .types{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0}
  .types button{background:var(--bg);border:1px solid var(--line);color:var(--muted);padding:.45rem .9rem;border-radius:99px;cursor:pointer;font-size:.88rem}
  .types button.on{border-color:var(--accent);color:var(--accent)}
+ .row input[type=range]{min-width:0}@media(max-width:480px){.row .v{min-width:3.2em}.row{gap:.5rem}}
  .plots{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
  @media(max-width:640px){.plots{grid-template-columns:1fr}}
  .plot h3{font-size:.95rem;margin:.2rem 0;font-weight:500}
@@ -162,13 +163,13 @@
 
  <div class="card">
   <div class="plots">
-   <div class="plot"><h3>Michaelis-Menten (v vs [S])</h3><canvas id="mm" width="360" height="230" role="img" aria-label="Michaelis-Menten plot of reaction velocity versus substrate concentration, comparing the uninhibited and inhibited curves. Exact values are in the metrics above."></canvas><div class="legend"><span class="sw">, no inhibitor</span> &nbsp; <span class="si">, with inhibitor</span></div></div>
+   <div class="plot"><h3>Michaelis-Menten (v vs [S])</h3><canvas id="mm" width="360" height="230" role="img" aria-label="Michaelis-Menten plot of reaction velocity versus substrate concentration, comparing the uninhibited and inhibited curves. Exact values are in the metrics above."></canvas><div class="legend"><span class="sw">&#9473;&#9473; no inhibitor</span> &nbsp; <span class="si">&#9473;&#9473; with inhibitor</span></div></div>
    <div class="plot"><h3>Lineweaver-Burk (1/v vs 1/[S])</h3><canvas id="lb" width="360" height="230" role="img" aria-label="Lineweaver-Burk double-reciprocal plot of 1/velocity versus 1/substrate concentration, comparing uninhibited and inhibited lines."></canvas><div class="legend">Double-reciprocal, intercepts reveal the type</div></div>
   </div>
   <div class="grid">
-   <div class="metric"><div class="lbl">v at this [S]</div><div class="val" id="vnow" aria-live="polite">, </div></div>
-   <div class="metric"><div class="lbl">Apparent K<sub>m</sub></div><div class="val" id="kmapp">, </div></div>
-   <div class="metric"><div class="lbl">Apparent V<sub>max</sub></div><div class="val" id="vmaxapp">, </div></div>
+   <div class="metric"><div class="lbl">v at this [S]</div><div class="val" id="vnow" aria-live="polite">n/a</div></div>
+   <div class="metric"><div class="lbl">Apparent K<sub>m</sub></div><div class="val" id="kmapp">n/a</div></div>
+   <div class="metric"><div class="lbl">Apparent V<sub>max</sub></div><div class="val" id="vmaxapp">n/a</div></div>
   </div>
   <div class="work" id="work"></div>
   <div class="teach" id="teach"></div>
@@ -201,8 +202,8 @@ Noncompetitive:      α=1+r=2, α′=1+r=2 → Km(app)=25.0   Vmax(app)=50.0    
   <p class="note">V<sub>max</sub> and K<sub>m</sub> describe a whole reaction mixture, but V<sub>max</sub> depends on how much enzyme you happened to use. <b>k<sub>cat</sub></b> (the turnover number) fixes that: it's V<sub>max</sub> divided by total enzyme concentration, so it's a property of one enzyme molecule at saturation, how many substrate molecules it converts per second when it's never waiting around for more substrate to bind. <b>k<sub>cat</sub>/K<sub>m</sub></b> (the specificity constant) goes a step further, and it's usually the single number a question is really asking for when it says "how efficient is this enzyme": it combines how fast the enzyme is (k<sub>cat</sub>) with how well it grabs onto substrate in the first place (1/K<sub>m</sub>) into one value, and it's what actually matters at the low, non-saturating substrate concentrations most enzymes see inside a cell.</p>
   <div class="row"><label for="etot" style="min-width:7em">[E]<sub>total</sub> (nM)</label> <input id="etot" type="range" min="0.5" max="50" step="0.5" value="10"><span class="v" id="etotv">10</span></div>
   <div class="grid" style="grid-template-columns:repeat(2,1fr)">
-   <div class="metric"><div class="lbl">k<sub>cat</sub> (turnover number)</div><div class="val" id="kcatv" aria-live="polite">, </div></div>
-   <div class="metric"><div class="lbl">k<sub>cat</sub>/K<sub>m</sub> (specificity constant)</div><div class="val" id="kcatkmv" style="font-size:1.2rem" aria-live="polite">, </div></div>
+   <div class="metric"><div class="lbl">k<sub>cat</sub> (turnover number)</div><div class="val" id="kcatv" aria-live="polite">n/a</div></div>
+   <div class="metric"><div class="lbl">k<sub>cat</sub>/K<sub>m</sub> (specificity constant)</div><div class="val" id="kcatkmv" style="font-size:1.2rem" aria-live="polite">n/a</div></div>
   </div>
   <div class="work" id="kcatwork"></div>
   <p class="note">This uses whichever V<sub>max</sub> and K<sub>m</sub> are set above (the uninhibited, intrinsic values, not the apparent ones under inhibition, since k<sub>cat</sub>/K<sub>m</sub> describes the enzyme's own chemistry, not a particular inhibitor).</p>

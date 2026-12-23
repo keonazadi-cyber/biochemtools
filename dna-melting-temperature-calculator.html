@@ -75,6 +75,7 @@
  .citebtn:hover{border-color:var(--accent);color:var(--accent)}
  .citebtn:disabled{border-color:var(--accent);color:var(--accent);cursor:default}
  #sources h3{color:var(--txt)}
+ .nn4{grid-template-columns:repeat(4,1fr)}@media(max-width:640px){.nn4{grid-template-columns:1fr 1fr}}
  .nnin{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
  @media(max-width:520px){.nnin{grid-template-columns:1fr}}
  .nnin input{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--txt);font-size:1.05rem;padding:.6rem;border-radius:8px}
@@ -129,14 +130,14 @@
  </div>
  <div class="card">
   <div class="grid">
-   <div class="metric"><div class="lbl">Melting temp T<sub>m</sub></div><div class="val" id="tm" aria-live="polite" style="color:var(--out)">, </div></div>
-   <div class="metric"><div class="lbl">GC content</div><div class="val" id="gc">, </div></div>
-   <div class="metric"><div class="lbl">Length</div><div class="val" id="len">, </div></div>
+   <div class="metric"><div class="lbl">Melting temp T<sub>m</sub></div><div class="val" id="tm" aria-live="polite" style="color:var(--out)">n/a</div></div>
+   <div class="metric"><div class="lbl">GC content</div><div class="val" id="gc">n/a</div></div>
+   <div class="metric"><div class="lbl">Length</div><div class="val" id="len">n/a</div></div>
   </div>
   <label>Base composition</label>
   <div class="comp" id="comp"></div>
   <label style="margin-top:1rem">Reverse complement (3′ → 5′ becomes 5′ → 3′)</label>
-  <div class="rc" id="rc">, </div>
+  <div class="rc" id="rc">n/a</div>
   <div class="work" id="work" style="margin-top:1rem"></div>
  </div>
 
@@ -166,11 +167,11 @@
    <button type="button" data-p="qpcr">qPCR</button>
    <button type="button" data-p="hyb">Hybridization (no Mg)</button>
   </div>
-  <div class="grid" style="grid-template-columns:repeat(4,1fr)">
-   <div class="metric"><div class="lbl">T<sub>m</sub> (nearest-neighbor)</div><div class="val" id="nntm" aria-live="polite" style="color:var(--out)">, </div></div>
-   <div class="metric"><div class="lbl">&Delta;H&deg;</div><div class="val" id="nndh" style="font-size:1.15rem">, </div></div>
-   <div class="metric"><div class="lbl">&Delta;S&deg;</div><div class="val" id="nnds" style="font-size:1.15rem">, </div></div>
-   <div class="metric"><div class="lbl">&Delta;G&deg;<sub>37</sub></div><div class="val" id="nndg" style="font-size:1.15rem">, </div></div>
+  <div class="grid nn4">
+   <div class="metric"><div class="lbl">T<sub>m</sub> (nearest-neighbor)</div><div class="val" id="nntm" aria-live="polite" style="color:var(--out)">n/a</div></div>
+   <div class="metric"><div class="lbl">&Delta;H&deg;</div><div class="val" id="nndh" style="font-size:1.15rem">n/a</div></div>
+   <div class="metric"><div class="lbl">&Delta;S&deg;</div><div class="val" id="nnds" style="font-size:1.15rem">n/a</div></div>
+   <div class="metric"><div class="lbl">&Delta;G&deg;<sub>37</sub></div><div class="val" id="nndg" style="font-size:1.15rem">n/a</div></div>
   </div>
   <div class="work" id="nnwork"></div>
  </div>
@@ -179,8 +180,8 @@
   <h2 style="margin-top:0">Secondary structure screen</h2>
   <p class="note" style="margin-top:0">A primer that folds back on itself or sticks to a second copy of itself will not prime well. This is a base-pairing screen, not a folding free-energy prediction, so treat it as a flag to investigate rather than a verdict.</p>
   <div class="grid" style="grid-template-columns:1fr 1fr">
-   <div class="metric"><div class="lbl">Hairpin</div><div class="val" id="hp" aria-live="polite" style="font-size:1.15rem">, </div></div>
-   <div class="metric"><div class="lbl">Self-dimer</div><div class="val" id="sd" aria-live="polite" style="font-size:1.15rem">, </div></div>
+   <div class="metric"><div class="lbl">Hairpin</div><div class="val" id="hp" aria-live="polite" style="font-size:1.15rem">n/a</div></div>
+   <div class="metric"><div class="lbl">Self-dimer</div><div class="val" id="sd" aria-live="polite" style="font-size:1.15rem">n/a</div></div>
   </div>
   <div class="work" id="structwork"></div>
  </div>
@@ -283,7 +284,7 @@ function calc(){
  const n=seq.length;
  const cnt={A:0,T:0,G:0,C:0};for(const ch of seq)cnt[ch]++;
  const gc=cnt.G+cnt.C, at=cnt.A+cnt.T;
- if(n===0){$("tm").textContent=", ";$("gc").textContent=", ";$("len").textContent="0";$("comp").innerHTML="";$("rc").textContent=", ";$("work").textContent="";nnCalc("");return;}
+ if(n===0){$("tm").textContent="n/a";$("gc").textContent="n/a";$("len").textContent="0";$("comp").innerHTML="";$("rc").textContent="n/a";$("work").textContent="";nnCalc("");return;}
  const gcPct=gc/n*100;
  let tm,formula;
  if(n<=14){tm=2*at+4*gc;formula=`Wallace rule (≤14 nt):\nTm = 2×(A+T) + 4×(G+C)\nTm = 2×${at} + 4×${gc} = ${tm.toFixed(0)} °C`;}
@@ -313,7 +314,7 @@ const INIT_GC=[0.1,-2.8], INIT_AT=[2.3,4.1], Rgas=1.987;
 const PRESETS={pcr:{na:50,mg:1.5,dntp:0.8},qpcr:{na:50,mg:3,dntp:0.8},hyb:{na:1000,mg:0,dntp:0}};
 
 function nnCalc(seq){
- const blank=()=>{["nntm","nndh","nnds","nndg"].forEach(i=>$(i).textContent=", ");$("nnwork").textContent="";};
+ const blank=()=>{["nntm","nndh","nnds","nndg"].forEach(i=>$(i).textContent="n/a");$("nnwork").textContent="";};
  if(!seq||seq.length<2){ blank(); if(seq&&seq.length===1) $("nnwork").textContent="A single base does not form a duplex, so there is no melting temperature."; return; }
  const raw=$("seq").value.replace(/\s+/g,"").toUpperCase();
  const dropped=raw.length-seq.length;
@@ -423,7 +424,7 @@ function bestSelfDimer(seq){
 }
 
 function structCalc(seq){
- if(!seq||seq.length<6){ $("hp").textContent=", "; $("sd").textContent=", "; $("structwork").textContent=""; return; }
+ if(!seq||seq.length<6){ $("hp").textContent="n/a"; $("sd").textContent="n/a"; $("structwork").textContent=""; return; }
  const hp=bestHairpin(seq), sd=bestSelfDimer(seq);
  const flag=(v,warnAt)=>v>=warnAt?"⚠ ":"";
  $("hp").textContent = hp ? `${flag(hp.stem,5)}${hp.stem} bp stem` : "none found";

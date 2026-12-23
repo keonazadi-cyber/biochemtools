@@ -132,8 +132,8 @@
  </div>
 
  <div class="card">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Theoretical yield</div><div class="v" id="theoOut" aria-live="polite">, </div></div>
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Percent yield</div><div class="v" id="pctOut" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Theoretical yield</div><div class="v" id="theoOut" aria-live="polite">n/a</div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Percent yield</div><div class="v" id="pctOut" aria-live="polite">n/a</div></div>
   <div class="out warn-box" id="warnBox" style="display:none"><div class="v" id="warnText"></div></div>
   <div class="work" id="work"></div>
  </div>
@@ -200,7 +200,7 @@ function calc(){
  const warnBox=$("warnBox"), warnText=$("warnText");
  warnBox.style.display="none";
  if(massR<=0||mmR<=0||mmP<=0||rc<1||pc<1){
-  $("theoOut").textContent=", ";$("pctOut").textContent=", ";$("work").textContent="Enter positive masses, molar masses, and whole-number coefficients (≥1).";
+  $("theoOut").textContent="n/a";$("pctOut").textContent="n/a";$("work").textContent="Enter positive masses, molar masses, and whole-number coefficients (≥1).";
   return;
  }
  const molR=massR/mmR;
@@ -219,7 +219,7 @@ function calc(){
    warnText.textContent="⚠ Over 100%, your product mass is higher than pure product should be. It's likely impure or not fully dried. Dry/purify to constant mass and reweigh.";
   }
  } else {
-  $("pctOut").textContent=", ";
+  $("pctOut").textContent="n/a";
   w+=`\nStep 4. Enter your actual yield above to get percent yield.`;
  }
  $("work").textContent=w;

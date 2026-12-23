@@ -155,12 +155,12 @@
 
  <div class="card">
   <div class="bars">
-   <div class="barlbl"><span style="color:var(--a)">Conjugate base [A⁻]: <b id="pctA">, </b></span><span style="color:var(--ha)">Weak acid [HA]: <b id="pctHA">, </b></span></div>
+   <div class="barlbl"><span style="color:var(--a)">Conjugate base [A⁻]: <b id="pctA">n/a</b></span><span style="color:var(--ha)">Weak acid [HA]: <b id="pctHA">n/a</b></span></div>
    <div class="bar"><div class="fa" id="fa" style="width:50%"></div><div class="fha" id="fha" style="width:50%"></div></div>
   </div>
   <div class="grid">
-   <div class="metric"><div class="lbl">Conjugate base [A⁻] needed</div><div class="val" id="molA" aria-live="polite" style="color:var(--a)">, </div></div>
-   <div class="metric"><div class="lbl">Weak acid [HA] needed</div><div class="val" id="molHA" style="color:var(--ha)">, </div></div>
+   <div class="metric"><div class="lbl">Conjugate base [A⁻] needed</div><div class="val" id="molA" aria-live="polite" style="color:var(--a)">n/a</div></div>
+   <div class="metric"><div class="lbl">Weak acid [HA] needed</div><div class="val" id="molHA" style="color:var(--ha)">n/a</div></div>
   </div>
   <div class="work" id="work"></div>
   <div id="range"></div>
@@ -236,18 +236,18 @@ const $=id=>document.getElementById(id);
 function calc(){
  const pka=+$("pka").value, pH=+$("ph").value, C=+$("conc").value, Vml=+$("vol").value, V=Vml/1000;
  if(C<=0||Vml<=0){
-  $("pctA").textContent=", ";$("pctHA").textContent=", ";
+  $("pctA").textContent="n/a";$("pctHA").textContent="n/a";
   $("fa").style.width="50%";$("fha").style.width="50%";
-  $("molA").textContent=", ";$("molHA").textContent=", ";
+  $("molA").textContent="n/a";$("molHA").textContent="n/a";
   $("work").textContent="";
   $("range").innerHTML=`<div class="warn">Concentration and final volume must both be greater than 0.</div>`;
   return;
  }
  const ratio=Math.pow(10,pH-pka);
  if(!isFinite(ratio)){
-  $("pctA").textContent=", ";$("pctHA").textContent=", ";
+  $("pctA").textContent="n/a";$("pctHA").textContent="n/a";
   $("fa").style.width="50%";$("fha").style.width="50%";
-  $("molA").textContent=", ";$("molHA").textContent=", ";
+  $("molA").textContent="n/a";$("molHA").textContent="n/a";
   $("work").textContent="";
   $("range").innerHTML=`<div class="warn">pH and pKa are too far apart to compute (that's a ${Math.abs(pH-pka).toFixed(0)}-unit gap). Try values within roughly ±30 of each other.</div>`;
   return;

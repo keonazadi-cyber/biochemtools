@@ -128,8 +128,8 @@
  </div>
  <div class="card">
   <div class="grid">
-   <div class="metric"><div class="lbl">p (dominant allele)</div><div class="val" id="pv" aria-live="polite">, </div></div>
-   <div class="metric"><div class="lbl">q (recessive allele)</div><div class="val" id="qv">, </div></div>
+   <div class="metric"><div class="lbl">p (dominant allele)</div><div class="val" id="pv" aria-live="polite">n/a</div></div>
+   <div class="metric"><div class="lbl">q (recessive allele)</div><div class="val" id="qv">n/a</div></div>
   </div>
   <label>Expected genotype frequencies (p² : 2pq : q²)</label>
   <div class="bars"><div class="bar" id="bar"></div></div>
@@ -229,18 +229,20 @@ function bars(p,q){
  $("bar").innerHTML=`<span style="width:${p2*100}%;background:#6fb59f">AA ${(p2*100).toFixed(1)}%</span><span style="width:${het*100}%;background:#e8b04b">Aa ${(het*100).toFixed(1)}%</span><span style="width:${q2*100}%;background:#378add">aa ${(q2*100).toFixed(1)}%</span>`;
  return {p2,het,q2};
 }
+function blank(msg){$("pv").textContent=$("qv").textContent="n/a";$("bar").innerHTML="";$("verdict").innerHTML="";$("work").textContent=msg;}
 function calc(){
  if(mode==="p"){
-  let p=+$("p").value;if(p<0)p=0;if(p>1)p=1;const q=1-p;
+  const raw=$("p").value.trim(),p=+raw,q=1-p;
+  if(raw===""||!(p>=0&&p<=1)){blank("Enter an allele frequency from 0 to 1.");return;}
   $("pv").textContent=p.toFixed(3);$("qv").textContent=q.toFixed(3);
   const g=bars(p,q);
   $("work").textContent=`p = ${p.toFixed(3)},  q = 1 − p = ${q.toFixed(3)}\np² (AA)  = ${p.toFixed(3)}² = ${g.p2.toFixed(4)}\n2pq (Aa) = 2×${p.toFixed(3)}×${q.toFixed(3)} = ${g.het.toFixed(4)}\nq² (aa)  = ${q.toFixed(3)}² = ${g.q2.toFixed(4)}\nSum = ${(g.p2+g.het+g.q2).toFixed(4)}`;
   $("verdict").innerHTML="";
  } else {
   let AA=+$("AA").value,Aa=+$("Aa").value,aa=+$("aa").value;
-  if(AA<0)AA=0;if(Aa<0)Aa=0;if(aa<0)aa=0;
+  if(!(AA>=0&&Aa>=0&&aa>=0)){blank("Counts cannot be negative.");return;}
   const N=AA+Aa+aa;
-  if(N<=0){$("pv").textContent=", ";$("qv").textContent=", ";$("work").textContent="Enter counts.";return;}
+  if(N<=0){blank("Enter at least one individual.");return;}
   const p=(2*AA+Aa)/(2*N),q=1-p;
   $("pv").textContent=p.toFixed(3);$("qv").textContent=q.toFixed(3);
   const g=bars(p,q);

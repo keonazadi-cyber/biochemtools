@@ -153,17 +153,17 @@
  </div>
 
  <div class="card">
-  <div class="verdict" id="verdict"><div style="color:var(--muted);font-size:.85rem">Verdict at &alpha; = 0.05</div><div class="vv" id="vv">, </div><div class="note" id="vmsg"></div></div>
+  <div class="verdict" id="verdict"><div style="color:var(--muted);font-size:.85rem">Verdict at &alpha; = 0.05</div><div class="vv" id="vv">n/a</div><div class="note" id="vmsg"></div></div>
   <div class="stats">
-   <div class="sbox"><div class="slbl">Chi-square &chi;&sup2;</div><div class="sval" id="chi">, </div></div>
-   <div class="sbox"><div class="slbl">Deg. freedom</div><div class="sval" id="df">, </div></div>
-   <div class="sbox"><div class="slbl">p-value</div><div class="sval" id="pval">, </div></div>
+   <div class="sbox"><div class="slbl">Chi-square &chi;&sup2;</div><div class="sval" id="chi">n/a</div></div>
+   <div class="sbox"><div class="slbl">Deg. freedom</div><div class="sval" id="df">n/a</div></div>
+   <div class="sbox"><div class="slbl">p-value</div><div class="sval" id="pval">n/a</div></div>
   </div>
   <div style="overflow-x:auto">
   <table class="rtable" id="calc">
    <thead><tr><th>Phenotype</th><th>Observed</th><th>Expected</th><th>O − E</th><th>(O−E)²/E</th></tr></thead>
    <tbody id="calcbody"></tbody>
-   <tfoot><tr><td colspan="4" style="text-align:right">&chi;&sup2; total =</td><td id="chifoot">, </td></tr></tfoot>
+   <tfoot><tr><td colspan="4" style="text-align:right">&chi;&sup2; total =</td><td id="chifoot">n/a</td></tr></tfoot>
   </table>
   </div>
   <div class="work" id="work"></div>
@@ -247,8 +247,8 @@ function calc(){
  const valid = rows.length>=2 && obs.every(o=>!isNaN(o)&&o>=0) && ratio.every(r=>!isNaN(r)&&r>0) && obs.some(o=>o>0);
  const cb=$("calcbody"); cb.innerHTML="";
  if(!valid){
-  ["chi","df","pval","chifoot"].forEach(id=>$(id).textContent=", ");
-  $("vv").textContent=", "; $("vmsg").textContent="Enter an observed count and ratio part for at least two categories."; $("verdict").className="verdict";
+  ["chi","df","pval","chifoot"].forEach(id=>$(id).textContent="n/a");
+  $("vv").textContent="n/a"; $("vmsg").textContent="Enter an observed count and ratio part for at least two categories."; $("verdict").className="verdict";
   $("work").textContent=""; return;
  }
  const total=obs.reduce((a,b)=>a+b,0); const rsum=ratio.reduce((a,b)=>a+b,0);

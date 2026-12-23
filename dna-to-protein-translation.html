@@ -157,8 +157,8 @@
   <div class="seqrow"><div class="seqlbl">4. Protein (translation)</div><div class="prot" id="protein" aria-live="polite"></div></div>
   <div style="margin-top:1rem">
    <span class="metric">Length: <b id="mlen">0</b> aa</span>
-   <span class="metric">Start: <b id="mstart">, </b></span>
-   <span class="metric">Stop: <b id="mstop">, </b></span>
+   <span class="metric">Start: <b id="mstart">n/a</b></span>
+   <span class="metric">Stop: <b id="mstop">n/a</b></span>
   </div>
  </div>
 
@@ -249,12 +249,12 @@ function render(){
  $("dna").textContent=dna||", ";
  $("mrna").textContent=mrna||", ";
  const seq=mrna.slice(frame);
- let codonsHTML="",protHTML="",len=0,startIdx=", ",stopIdx=", ",started=false,stopped=false;
+ let codonsHTML="",protHTML="",len=0,startIdx="n/a",stopIdx="n/a",started=false,stopped=false;
  for(let i=0;i+3<=seq.length;i+=3){
   const c=seq.substr(i,3), info=CODE[c];
   let cls="";
-  if(c==="AUG"){cls="start";if(startIdx===", ")startIdx="codon "+(i/3+1);}
-  if(info&&info[0]==="Stop"){cls="stop";if(stopIdx===", "&&!stopped){stopIdx="codon "+(i/3+1);stopped=true;}}
+  if(c==="AUG"){cls="start";if(startIdx==="n/a")startIdx="codon "+(i/3+1);}
+  if(info&&info[0]==="Stop"){cls="stop";if(stopIdx==="n/a"&&!stopped){stopIdx="codon "+(i/3+1);stopped=true;}}
   codonsHTML+=`<span class="codon ${cls}">${c}</span> `;
   if(info){
    if(info[0]==="Stop"){protHTML+=`<span class="aa" style="border-color:var(--stop);color:var(--stop)">Stop</span>`;}

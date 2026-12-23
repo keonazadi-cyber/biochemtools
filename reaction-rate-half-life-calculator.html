@@ -144,11 +144,11 @@
   <canvas id="plot" width="680" height="420" role="img" aria-label="Concentration versus time plot with half-life markers"></canvas>
   <label for="t" style="margin-top:1rem">Time elapsed: <b id="tReadout" style="color:var(--txt)">0 s</b></label>
   <input id="t" type="range" min="0" max="100" step="0.1" value="0">
-  <div class="out"><div style="color:var(--muted);font-size:.85rem">Concentration [A] at this time</div><div class="v" id="cOut" aria-live="polite">, </div></div>
+  <div class="out"><div style="color:var(--muted);font-size:.85rem">Concentration [A] at this time</div><div class="v" id="cOut" aria-live="polite">n/a</div></div>
   <div class="stats">
-   <div class="sbox"><div class="slbl">Half-life t<sub>&frac12;</sub></div><div class="sval" id="th">, </div></div>
-   <div class="sbox"><div class="slbl">Linear plot</div><div class="sval" id="lin" style="font-size:1.05rem">, </div></div>
-   <div class="sbox"><div class="slbl">% remaining</div><div class="sval" id="pct">, </div></div>
+   <div class="sbox"><div class="slbl">Half-life t<sub>&frac12;</sub></div><div class="sval" id="th">n/a</div></div>
+   <div class="sbox"><div class="slbl">Linear plot</div><div class="sval" id="lin" style="font-size:1.05rem">n/a</div></div>
+   <div class="sbox"><div class="slbl">% remaining</div><div class="sval" id="pct">n/a</div></div>
   </div>
   <div class="work" id="work"></div>
  </div>
@@ -246,7 +246,7 @@ function calc(){
  const k=+$("k").value, A0=+$("A0").value;
  $("kUnit").textContent=KUNIT[order];
  $("lin").textContent=LINFORM[order];
- if(!(k>0&&A0>0)){ $("cOut").textContent=", "; ["th","lin","pct"].forEach(id=>$(id).textContent=", "); $("tReadout").textContent="0 s"; const c=$("plot"),g=c.getContext("2d"); g.clearRect(0,0,c.width,c.height); $("work").textContent="Enter a positive rate constant and initial concentration."; return; }
+ if(!(k>0&&A0>0)){ $("cOut").textContent="n/a"; ["th","lin","pct"].forEach(id=>$(id).textContent="n/a"); $("tReadout").textContent="0 s"; const c=$("plot"),g=c.getContext("2d"); g.clearRect(0,0,c.width,c.height); $("work").textContent="Enter a positive rate constant and initial concentration."; return; }
  A0v=A0;
  th=halfLife(A0,k);
  tmax = (order===0) ? (A0/k) : th*4;      // show ~4 half-lives (or full consumption for zero order)

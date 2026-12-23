@@ -122,13 +122,13 @@
   </div>
  </div>
  <div class="card">
-  <div class="phbig"><div style="color:var(--muted);font-size:.85rem">pH</div><div class="v" id="ph" aria-live="polite">, </div></div>
+  <div class="phbig"><div style="color:var(--muted);font-size:.85rem">pH</div><div class="v" id="ph" aria-live="polite">n/a</div></div>
   <div class="scale"><div class="mark" id="mark" style="left:50%"></div></div>
   <div class="grid">
-   <div class="metric"><div class="lbl">pH</div><div class="val" id="mph">, </div></div>
-   <div class="metric"><div class="lbl">pOH</div><div class="val" id="mpoh">, </div></div>
-   <div class="metric"><div class="lbl">[H⁺] (M)</div><div class="val" id="mh">, </div></div>
-   <div class="metric"><div class="lbl">[OH⁻] (M)</div><div class="val" id="moh">, </div></div>
+   <div class="metric"><div class="lbl">pH</div><div class="val" id="mph">n/a</div></div>
+   <div class="metric"><div class="lbl">pOH</div><div class="val" id="mpoh">n/a</div></div>
+   <div class="metric"><div class="lbl">[H⁺] (M)</div><div class="val" id="mh">n/a</div></div>
+   <div class="metric"><div class="lbl">[OH⁻] (M)</div><div class="val" id="moh">n/a</div></div>
   </div>
   <div class="work" id="work"></div>
  </div>
@@ -197,15 +197,15 @@ let mode="sa";const $=id=>document.getElementById(id);
 function setKvis(){const weak=(mode==="wa"||mode==="wb");$("kwrap").style.display=weak?"block":"none";$("klbl").textContent=mode==="wb"?"pKb":"pKa";}
 function calc(){
  const C=+$("C").value;let H,OH,work;
- if(C<=0){$("ph").textContent=", ";return;}
+ if(C<=0){$("ph").textContent="n/a";return;}
  if(mode==="sa"){H=C;work=`Strong acid, fully dissociates.\n[H⁺] = C = ${C} M\npH = −log[H⁺] = −log(${C}) = ${(-Math.log10(C)).toFixed(2)}`;}
  else if(mode==="sb"){OH=C;work=`Strong base, fully dissociates.\n[OH⁻] = C = ${C} M\npOH = −log(${C}) = ${(-Math.log10(C)).toFixed(2)}\npH = 14 − pOH = ${(14+Math.log10(C)).toFixed(2)}`;}
  else if(mode==="wa"){const Ka=Math.pow(10,-(+$("pk").value));
-  if(!isFinite(Ka)||Ka<=0){$("ph").textContent=", ";$("work").textContent="Enter a pKa between about −20 and 50. That value is too extreme to compute.";return;}
+  if(!isFinite(Ka)||Ka<=0){$("ph").textContent="n/a";$("work").textContent="Enter a pKa between about −20 and 50. That value is too extreme to compute.";return;}
   H=(-Ka+Math.sqrt(Ka*Ka+4*Ka*C))/2;const approx=Math.sqrt(Ka*C);
   work=`Weak acid.  Ka = 10^(−pKa) = 10^(−${+$("pk").value}) = ${Ka.toExponential(2)}\nKa = x²/(C − x),  solve for x = [H⁺]:\nx = (−Ka + √(Ka² + 4·Ka·C))/2 = ${H.toExponential(3)} M\n(approx √(Ka·C) = ${approx.toExponential(3)})\npH = −log[H⁺] = ${(-Math.log10(H)).toFixed(2)}`;}
  else {const Kb=Math.pow(10,-(+$("pk").value));
-  if(!isFinite(Kb)||Kb<=0){$("ph").textContent=", ";$("work").textContent="Enter a pKb between about −20 and 50. That value is too extreme to compute.";return;}
+  if(!isFinite(Kb)||Kb<=0){$("ph").textContent="n/a";$("work").textContent="Enter a pKb between about −20 and 50. That value is too extreme to compute.";return;}
   OH=(-Kb+Math.sqrt(Kb*Kb+4*Kb*C))/2;
   work=`Weak base.  Kb = 10^(−pKb) = ${Kb.toExponential(2)}\nKb = x²/(C − x),  solve for x = [OH⁻]:\nx = ${OH.toExponential(3)} M\npOH = −log[OH⁻] = ${(-Math.log10(OH)).toFixed(2)}\npH = 14 − pOH = ${(14+Math.log10(OH)).toFixed(2)}`;}
  if(H===undefined)H=1e-14/OH; if(OH===undefined)OH=1e-14/H;

@@ -114,7 +114,7 @@
   </div>
  </div>
  <div class="card">
-  <div class="out" id="out"><div class="v" id="eval" aria-live="polite">, </div><div class="l" id="elab"></div></div>
+  <div class="out" id="out"><div class="v" id="eval" aria-live="polite">n/a</div><div class="l" id="elab"></div></div>
   <div class="work" id="work"></div>
  </div>
  <h2>What is n in the Nernst equation?</h2>
@@ -194,8 +194,8 @@ A very large Q (far more product than reactant relative to standard conditions) 
 const R=8.314,F=96485;const $=id=>document.getElementById(id);
 function calc(){
  const e0=+$("e0").value,n=+$("n").value,q=+$("q").value,T=+$("T").value;
- if(q<=0||n<=0){$("eval").textContent=", ";$("elab").textContent="Q and n must be greater than 0";$("work").textContent="";return;}
- if(T<=0){$("eval").textContent=", ";$("elab").textContent="Temperature must be above absolute zero (0 K)";$("work").textContent="";return;}
+ if(q<=0||n<=0){$("eval").textContent="n/a";$("elab").textContent="Q and n must be greater than 0";$("work").textContent="";return;}
+ if(T<=0){$("eval").textContent="n/a";$("elab").textContent="Temperature must be above absolute zero (0 K)";$("work").textContent="";return;}
  const lnQ=Math.log(q);
  const E=e0-(R*T/(n*F))*lnQ;
  const out=$("out");out.className="out "+(E>=0?"pos":"neg");
